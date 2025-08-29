@@ -19,6 +19,23 @@ const FooterSection = () => {
 
   const shareText = `Saya mengundang Anda ke pernikahan Solihin & Salsabila. Lihat undangannya di sini: ${shareUrl}`;
 
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast({
+        title: "Link Disalin!",
+        description: "Link undangan telah disalin ke clipboard.",
+      });
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+      toast({
+        title: "Gagal Menyalin",
+        description: "Gagal menyalin link undangan.",
+        variant: "destructive",
+      });
+    }
+  };
+  
   const handleShare = async () => {
     if (navigator.share) {
       try {
@@ -28,24 +45,15 @@ const FooterSection = () => {
           url: shareUrl,
         });
       } catch (error) {
-        console.error('Error sharing:', error);
+        // Fallback to clipboard if share is cancelled or fails
+        if ((error as DOMException)?.name !== 'AbortError') {
+          console.error('Error sharing:', error);
+          await copyToClipboard();
+        }
       }
     } else {
       // Fallback for desktop or browsers that don't support Web Share API
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        toast({
-          title: "Link Disalin!",
-          description: "Link undangan telah disalin ke clipboard.",
-        });
-      } catch (err) {
-        console.error('Failed to copy: ', err);
-        toast({
-          title: "Gagal Menyalin",
-          description: "Gagal menyalin link undangan.",
-          variant: "destructive",
-        });
-      }
+      await copyToClipboard();
     }
   };
 

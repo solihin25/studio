@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import HeroSection from '@/components/hero-section';
-import CountdownSection from '@/components/countdown-section';
 import EventDetailsSection from '@/components/event-details-section';
 import GallerySection from '@/components/gallery-section';
 import RsvpSection from '@/components/rsvp-section';
@@ -11,6 +10,7 @@ import GiftSection from '@/components/gift-section';
 import FooterSection from '@/components/footer-section';
 import MusicPlayer from '@/components/music-player';
 import Image from 'next/image';
+import StickyCountdown from '@/components/sticky-countdown';
 
 export default function Home() {
   const [isInvitationOpened, setIsInvitationOpened] = useState(false);
@@ -40,7 +40,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5, delay: 0.5 }}
-            className="flex min-h-screen flex-col items-center bg-background text-foreground"
+            className="flex min-h-screen flex-col items-center bg-background text-foreground pb-24" // Added padding-bottom
           >
             <div className="fixed inset-0 z-0 opacity-10">
                 <Image src="https://picsum.photos/1000/1500?random=99" data-ai-hint="rose pattern" alt="background pattern" fill className="object-cover" />
@@ -65,7 +65,6 @@ export default function Home() {
                     Solihin & Salsabila
                   </motion.h1>
               </div>
-              <CountdownSection />
               <EventDetailsSection />
               <GallerySection />
               <RsvpSection />
@@ -75,6 +74,7 @@ export default function Home() {
             
             <MusicPlayer audioRef={audioRef} />
             <audio ref={audioRef} src={musicSrc} loop preload="auto" />
+            <StickyCountdown weddingDate={new Date('2024-12-28T10:00:00')} />
           </motion.main>
         )}
       </AnimatePresence>

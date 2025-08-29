@@ -46,7 +46,11 @@ const FooterSection = () => {
         });
       } catch (error) {
         // Fallback to clipboard if share is cancelled or fails
-        if ((error as DOMException)?.name !== 'AbortError') {
+        if ((error as DOMException)?.name === 'AbortError') {
+          // User cancelled the share sheet
+          console.log('Share cancelled');
+        } else {
+          // Other errors, including NotAllowedError
           console.error('Error sharing:', error);
           await copyToClipboard();
         }
